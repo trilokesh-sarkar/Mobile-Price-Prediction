@@ -31,6 +31,7 @@ def predict_price(features):
     for feature, cats in categories.items():
         label_encoders[feature] = LabelEncoder()
         label_encoders[feature].fit(cats)
+        input_data[feature] = input_data[feature].apply(lambda x: x if x in cats else 'Others')  # Replace unknown categories with 'Others'
         input_data[feature] = label_encoders[feature].transform(input_data[feature])
     
     # Scale numeric features
