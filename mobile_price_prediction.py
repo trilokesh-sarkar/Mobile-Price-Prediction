@@ -17,7 +17,6 @@ from sklearn.preprocessing import StandardScaler, LabelEncoder
 model = xgb.Booster()
 model.load_model('xgboost_model.model')
 
-# Function to preprocess features and predict price
 def predict_price(features):
     # Preprocess user input
     input_data = pd.DataFrame([features])
@@ -46,8 +45,6 @@ def predict_price(features):
     dtest = xgb.DMatrix(input_np)
     predicted_price = model.predict(dtest)[0]
     return predicted_price
-
-# Streamlit app (remaining code remains the same)
 
 
 # Streamlit app
