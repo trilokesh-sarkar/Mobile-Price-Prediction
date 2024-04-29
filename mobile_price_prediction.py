@@ -7,13 +7,19 @@ import xgboost as xgb
 model = xgb.Booster()
 model.load_model('xgboost_model.model')
 
-# Function to predict price based on user input
+# Function to preprocess features and predict price
 def predict_price(features):
-    # Preprocess user input if necessary (like encoding categorical variables)
-    # Convert features to DataFrame
+    # Preprocess user input
     input_data = pd.DataFrame([features])
+    
+    # Encode numeric features
+    numeric_features = ['Battery_Size', 'Front_Camera_Number', 'Back/Rare_Camera_Sum', 'RAM_Size', 'ROM/Storage_Size', 'Ratings']
+    scaler = StandardScaler()
+    input_data[numeric_features] = scaler.fit_transform(input_data[numeric_features])
+    
     # Ensure that the input data is in the correct format (numpy array)
     input_np = input_data.to_numpy()
+    
     # Use the trained model to predict the price
     dtest = xgb.DMatrix(input_np)
     predicted_price = model.predict(dtest)[0]
