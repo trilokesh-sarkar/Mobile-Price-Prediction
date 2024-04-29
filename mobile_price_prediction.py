@@ -15,8 +15,16 @@ def predict_price(features):
     # Label encode categorical variables
     # Ensure that the categories match the ones used during training
     categories = {
-        'Company_Name': ['Samsung', 'Apple', 'Xiaomi', 'OnePlus', 'Google', 'Huawei', 'Oppo', 'Vivo', 'Realme', 'Others'],
-        'Processor_Name': ['Snapdragon', 'Exynos', 'Kirin', 'Apple', 'Dimensity', 'Helio', 'Others']
+        'Company_Name': ['POCO', 'realme', 'Realme', 'APPLE', 'Apple', 'SAMSUNG', 'OPPO', 'Google', 'vivo', 'Nothing',
+                        'REDMI', 'Redmi', 'Mi', 'Xiaomi', '10A', '�9A', 'Nokia', 'MOTOROLA', 'A10E', 'Motorola',
+                        'a', 'Moto', 'OnePlus', 'Huawei', 'Nexus', 'Alcatel', 'Lenovo', 'Infinix'],
+        'Processor_Name': ['Mediatek', 'Helio', 'Qualcomm', 'MediaTek', 'Unisoc', '1', 'SC9863A', 'Octa-core', '12',
+                          '12Months', 'Dimensity', 'Snapdragon', 'Brand', 'Ceramic', 'Water', 'iOS', 'nan', 'Exynos',
+                          '0', 'SEC', 'NA', 'Octa', 'Samsung', 'MTK', 'SDM710', 'Google', 'Tensor', 'Turbo', 'Domestic',
+                          'domestic', 'MT6762', 'Snapdragon@', '2.0', 'Mediateck', 'MSM8228', '2nd-gen', 'Qualcomm®',
+                          'SC6531E', 'MT6260A', 'With', 'MTK6261D', 'Spreadtrum', 'N/A', 'MT6737M', 'Single', 'one',
+                          'UNISOC', 'HiSilicon', 'HUAWEI', 'Kirin', 'MT6589', 'Cortex-A7', 'MTK6737', 'MSM8952', '18',
+                          'MSM8909', 'MT6753', 'MTK8735', 'G37', 'Meditek', 'UniSoc']
     }
     label_encoders = {}
     for feature, cats in categories.items():
@@ -45,8 +53,8 @@ def main():
 
     # Default values for features
     default_values = {
-        'Company_Name': 0,  # Default index for 'Samsung'
-        'Processor_Name': 0,  # Default index for 'Snapdragon'
+        'Company_Name': 'POCO',
+        'Processor_Name': 'Mediatek',
         'Battery_Size': 4000,
         'Front_Camera_Number': 16,
         'Back/Rare_Camera_Sum': 48,
@@ -55,13 +63,27 @@ def main():
         'Ratings': 4.5
     }
 
-    # Display image in the sidebar
-    st.sidebar.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
-
     # User input section
     st.sidebar.header("Input Features")
-    company_name = st.sidebar.selectbox("Company Name", ['Samsung', 'Apple', 'Xiaomi', 'OnePlus', 'Google', 'Huawei', 'Oppo', 'Vivo', 'Realme', 'Others'], index=default_values['Company_Name'])
-    processor_name = st.sidebar.selectbox("Processor Name", ['Snapdragon', 'Exynos', 'Kirin', 'Apple', 'Dimensity', 'Helio', 'Others'], index=default_values['Processor_Name'])
+
+    # List of unique company names including the provided names
+    unique_company_names = ['POCO', 'realme', 'Realme', 'APPLE', 'Apple', 'SAMSUNG', 'OPPO', 'Google', 'vivo', 'Nothing',
+                        'REDMI', 'Redmi', 'Mi', 'Xiaomi', '10A', '�9A', 'Nokia', 'MOTOROLA', 'A10E', 'Motorola',
+                        'a', 'Moto', 'OnePlus', 'Huawei', 'Nexus', 'Alcatel', 'Lenovo', 'Infinix']
+
+    company_name = st.sidebar.selectbox("Company Name", unique_company_names, index=unique_company_names.index(default_values['Company_Name']))
+
+    # List of unique processor names including the provided names
+    unique_processor_names = ['Mediatek', 'Helio', 'Qualcomm', 'MediaTek', 'Unisoc', '1', 'SC9863A', 'Octa-core', '12',
+                          '12Months', 'Dimensity', 'Snapdragon', 'Brand', 'Ceramic', 'Water', 'iOS', 'nan', 'Exynos',
+                          '0', 'SEC', 'NA', 'Octa', 'Samsung', 'MTK', 'SDM710', 'Google', 'Tensor', 'Turbo', 'Domestic',
+                          'domestic', 'MT6762', 'Snapdragon@', '2.0', 'Mediateck', 'MSM8228', '2nd-gen', 'Qualcomm®',
+                          'SC6531E', 'MT6260A', 'With', 'MTK6261D', 'Spreadtrum', 'N/A', 'MT6737M', 'Single', 'one',
+                          'UNISOC', 'HiSilicon', 'HUAWEI', 'Kirin', 'MT6589', 'Cortex-A7', 'MTK6737', 'MSM8952', '18',
+                          'MSM8909', 'MT6753', 'MTK8735', 'G37', 'Meditek', 'UniSoc']
+
+    processor_name = st.sidebar.selectbox("Processor Name", unique_processor_names, index=unique_processor_names.index(default_values['Processor_Name']))
+
     battery_size = st.sidebar.number_input("Battery Size", value=default_values['Battery_Size'])
     front_camera_number = st.sidebar.number_input("Front Camera Number", value=default_values['Front_Camera_Number'])
     rear_camera_sum = st.sidebar.number_input("Rear Camera Sum", value=default_values['Back/Rare_Camera_Sum'])
@@ -83,11 +105,7 @@ def main():
 
     # Predict price when user clicks the button
     if st.sidebar.button("Predict Price"):
-        # Show spinner while computing prediction
-        with st.spinner('Predicting...'):
-            predicted_price = predict_price(features)
-        
-        # Display prediction after computation
+        predicted_price = predict_price(features)
         st.success(f"Predicted Price: ₹{predicted_price:.2f}")
 
 if __name__ == '__main__':
