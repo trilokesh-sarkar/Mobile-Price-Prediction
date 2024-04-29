@@ -7,12 +7,34 @@ import xgboost as xgb
 model = xgb.Booster()
 model.load_model('xgboost_model.model')
 
+import streamlit as st
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+
+# Load the trained XGBoost model
+model = xgb.Booster()
+model.load_model('xgboost_model.model')
+
 # Function to preprocess features and predict price
 def predict_price(features):
     # Preprocess user input
     input_data = pd.DataFrame([features])
     
-    # Encode numeric features
+    # Label encode categorical variables
+    # Ensure that the categories match the ones used during training
+    categories = {
+        'Company_Name': ['Samsung', 'Apple', 'Xiaomi', 'OnePlus', 'Google', 'Huawei', 'Oppo', 'Vivo', 'Realme', 'Others'],
+        'Processor_Name': ['Snapdragon', 'Exynos', 'Kirin', 'Apple', 'Dimensity', 'Helio', 'Others']
+    }
+    label_encoders = {}
+    for feature, cats in categories.items():
+        label_encoders[feature] = LabelEncoder()
+        label_encoders[feature].fit(cats)
+        input_data[feature] = label_encoders[feature].transform(input_data[feature])
+    
+    # Scale numeric features
     numeric_features = ['Battery_Size', 'Front_Camera_Number', 'Back/Rare_Camera_Sum', 'RAM_Size', 'ROM/Storage_Size', 'Ratings']
     scaler = StandardScaler()
     input_data[numeric_features] = scaler.fit_transform(input_data[numeric_features])
@@ -24,6 +46,9 @@ def predict_price(features):
     dtest = xgb.DMatrix(input_np)
     predicted_price = model.predict(dtest)[0]
     return predicted_price
+
+# Streamlit app (remaining code remains the same)
+
 
 # Streamlit app
 def main():
