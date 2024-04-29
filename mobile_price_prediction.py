@@ -80,7 +80,11 @@ def main():
 
     # Predict price when user clicks the button
     if st.sidebar.button("Predict Price"):
-        predicted_price = predict_price(features)
+        # Show spinner while computing prediction
+        with st.spinner('Predicting...'):
+            predicted_price = predict_price(features)
+        
+        # Display prediction after computation
         st.success(f"Predicted Price: ₹{predicted_price:.2f}")
 
 if __name__ == '__main__':
