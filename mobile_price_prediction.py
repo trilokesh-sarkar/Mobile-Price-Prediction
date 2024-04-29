@@ -45,8 +45,8 @@ def main():
 
     # Default values for features
     default_values = {
-        'Company_Name': 'Samsung',
-        'Processor_Name': 'Snapdragon',
+        'Company_Name': 0,  # Default index for 'Samsung'
+        'Processor_Name': 0,  # Default index for 'Snapdragon'
         'Battery_Size': 4000,
         'Front_Camera_Number': 16,
         'Back/Rare_Camera_Sum': 48,
