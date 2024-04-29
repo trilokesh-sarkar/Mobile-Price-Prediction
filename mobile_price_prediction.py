@@ -63,6 +63,12 @@ def main():
         'Ratings': 4.5
     }
 
+    # Animation
+    st.sidebar.text("Mobile Features")
+
+    # Image in sidebar
+    st.sidebar.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
+
     # User input section
     st.sidebar.header("Input Features")
 
