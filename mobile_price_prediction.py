@@ -1,9 +1,7 @@
-! pip install -r requirements.txt
-
-import streamlit as st # type: ignore
+import streamlit as st
 import numpy as np
 import pandas as pd
-import xgboost as xgb # type: ignore
+import xgboost as xgb
 
 # Load the trained XGBoost model
 model = xgb.Booster()
@@ -14,8 +12,10 @@ def predict_price(features):
     # Preprocess user input if necessary (like encoding categorical variables)
     # Convert features to DataFrame
     input_data = pd.DataFrame([features])
+    # Ensure that the input data is in the correct format (numpy array)
+    input_np = input_data.to_numpy()
     # Use the trained model to predict the price
-    dtest = xgb.DMatrix(input_data)
+    dtest = xgb.DMatrix(input_np)
     predicted_price = model.predict(dtest)[0]
     return predicted_price
 
@@ -23,16 +23,28 @@ def predict_price(features):
 def main():
     st.title("Mobile Price Predictor")
 
+    # Default values for features
+    default_values = {
+        'Company_Name': 'Samsung',
+        'Processor_Name': 'Snapdragon',
+        'Battery_Size': 4000,
+        'Front_Camera_Number': 16,
+        'Back/Rare_Camera_Sum': 48,
+        'RAM_Size': 6,
+        'ROM/Storage_Size': 128,
+        'Ratings': 4.5
+    }
+
     # User input section
     st.sidebar.header("Input Features")
-    company_name = st.sidebar.text_input("Company Name")
-    processor_name = st.sidebar.text_input("Processor Name")
-    battery_size = st.sidebar.number_input("Battery Size")
-    front_camera_number = st.sidebar.number_input("Front Camera Number")
-    rear_camera_sum = st.sidebar.number_input("Rear Camera Sum")
-    ram_size = st.sidebar.number_input("RAM Size")
-    storage_size = st.sidebar.number_input("ROM/Storage Size")
-    ratings = st.sidebar.number_input("Ratings")
+    company_name = st.sidebar.text_input("Company Name", default_values['Company_Name'])
+    processor_name = st.sidebar.text_input("Processor Name", default_values['Processor_Name'])
+    battery_size = st.sidebar.number_input("Battery Size", value=default_values['Battery_Size'])
+    front_camera_number = st.sidebar.number_input("Front Camera Number", value=default_values['Front_Camera_Number'])
+    rear_camera_sum = st.sidebar.number_input("Rear Camera Sum", value=default_values['Back/Rare_Camera_Sum'])
+    ram_size = st.sidebar.number_input("RAM Size", value=default_values['RAM_Size'])
+    storage_size = st.sidebar.number_input("ROM/Storage Size", value=default_values['ROM/Storage_Size'])
+    ratings = st.sidebar.number_input("Ratings", value=default_values['Ratings'])
 
     # Collect user inputs
     features = {
