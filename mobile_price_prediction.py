@@ -2,15 +2,6 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-
-# Load the trained XGBoost model
-model = xgb.Booster()
-model.load_model('xgboost_model.model')
-
-import streamlit as st
-import numpy as np
-import pandas as pd
-import xgboost as xgb
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 
 # Load the trained XGBoost model
@@ -66,8 +57,8 @@ def main():
 
     # User input section
     st.sidebar.header("Input Features")
-    company_name = st.sidebar.text_input("Company Name", default_values['Company_Name'])
-    processor_name = st.sidebar.text_input("Processor Name", default_values['Processor_Name'])
+    company_name = st.sidebar.selectbox("Company Name", ['Samsung', 'Apple', 'Xiaomi', 'OnePlus', 'Google', 'Huawei', 'Oppo', 'Vivo', 'Realme', 'Others'], index=default_values['Company_Name'])
+    processor_name = st.sidebar.selectbox("Processor Name", ['Snapdragon', 'Exynos', 'Kirin', 'Apple', 'Dimensity', 'Helio', 'Others'], index=default_values['Processor_Name'])
     battery_size = st.sidebar.number_input("Battery Size", value=default_values['Battery_Size'])
     front_camera_number = st.sidebar.number_input("Front Camera Number", value=default_values['Front_Camera_Number'])
     rear_camera_sum = st.sidebar.number_input("Rear Camera Sum", value=default_values['Back/Rare_Camera_Sum'])
