@@ -55,6 +55,9 @@ def main():
         'Ratings': 4.5
     }
 
+    # Display image in the sidebar
+    st.sidebar.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
+
     # User input section
     st.sidebar.header("Input Features")
     company_name = st.sidebar.selectbox("Company Name", ['Samsung', 'Apple', 'Xiaomi', 'OnePlus', 'Google', 'Huawei', 'Oppo', 'Vivo', 'Realme', 'Others'], index=default_values['Company_Name'])
