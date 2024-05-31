@@ -87,7 +87,7 @@ def main():
     """, unsafe_allow_html=True)
 
     st.title("Mobile Price Predictor")
-    st.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
+    st.image("https://cdn.pixabay.com/photo/2017/07/15/19/42/train-track-2507499_1280.jpg", use_column_width=True)
 
     st.markdown("""
         <div style="text-align: center;">
