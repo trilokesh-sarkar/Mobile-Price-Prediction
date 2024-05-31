@@ -49,7 +49,48 @@ def predict_price(features):
 
 # Streamlit app
 def main():
+    st.set_page_config(
+        page_title="Mobile Price Predictor",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+
+    # Apply custom CSS
+    st.markdown("""
+        <style>
+            .sidebar .sidebar-content {
+                background-color: #f0f2f6;
+            }
+            .stButton>button {
+                color: white;
+                background: #4CAF50;
+                border-radius: 8px;
+            }
+            .stNumberInput>div>div>input {
+                border-radius: 8px;
+            }
+            .stSelectbox>div>div>div {
+                border-radius: 8px;
+            }
+            .css-1aumxhk {
+                text-align: center;
+            }
+        </style>
+    """, unsafe_allow_html=True)
+
     st.title("Mobile Price Predictor")
+    st.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
+
+    st.markdown("""
+        <div style="text-align: center;">
+            <h2>Predict the Price of Your Next Mobile Phone</h2>
+            <p>Provide the details of the mobile phone you are interested in, and we will predict its price for you.</p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    # Sidebar
+    st.sidebar.header("Input Features")
+    st.sidebar.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
 
     # Default values for features
     default_values = {
@@ -63,38 +104,27 @@ def main():
         'Ratings': 4.5
     }
 
-    # Image in sidebar
-    st.sidebar.image("https://happycredit.in/cloudinary_opt/blog/best-phone-under-12000-72k21.webp", use_column_width=True)
-
-    # User input section
-    st.sidebar.header("Input Features")
-
-    # List of unique company names including the provided names
     unique_company_names = ['POCO', 'realme', 'Realme', 'APPLE', 'Apple', 'SAMSUNG', 'OPPO', 'Google', 'vivo', 'Nothing',
-                        'REDMI', 'Redmi', 'Mi', 'Xiaomi', '10A', '�9A', 'Nokia', 'MOTOROLA', 'A10E', 'Motorola',
-                        'a', 'Moto', 'OnePlus', 'Huawei', 'Nexus', 'Alcatel', 'Lenovo', 'Infinix']
-
-    company_name = st.sidebar.selectbox("Company Name", unique_company_names, index=unique_company_names.index(default_values['Company_Name']))
-
-    # List of unique processor names including the provided names
+                            'REDMI', 'Redmi', 'Mi', 'Xiaomi', '10A', '�9A', 'Nokia', 'MOTOROLA', 'A10E', 'Motorola',
+                            'a', 'Moto', 'OnePlus', 'Huawei', 'Nexus', 'Alcatel', 'Lenovo', 'Infinix']
     unique_processor_names = ['Mediatek', 'Helio', 'Qualcomm', 'MediaTek', 'Unisoc', '1', 'SC9863A', 'Octa-core', '12',
-                          '12Months', 'Dimensity', 'Snapdragon', 'Brand', 'Ceramic', 'Water', 'iOS', 'nan', 'Exynos',
-                          '0', 'SEC', 'NA', 'Octa', 'Samsung', 'MTK', 'SDM710', 'Google', 'Tensor', 'Turbo', 'Domestic',
-                          'domestic', 'MT6762', 'Snapdragon@', '2.0', 'Mediateck', 'MSM8228', '2nd-gen', 'Qualcomm®',
-                          'SC6531E', 'MT6260A', 'With', 'MTK6261D', 'Spreadtrum', 'N/A', 'MT6737M', 'Single', 'one',
-                          'UNISOC', 'HiSilicon', 'HUAWEI', 'Kirin', 'MT6589', 'Cortex-A7', 'MTK6737', 'MSM8952', '18',
-                          'MSM8909', 'MT6753', 'MTK8735', 'G37', 'Meditek', 'UniSoc']
+                              '12Months', 'Dimensity', 'Snapdragon', 'Brand', 'Ceramic', 'Water', 'iOS', 'nan', 'Exynos',
+                              '0', 'SEC', 'NA', 'Octa', 'Samsung', 'MTK', 'SDM710', 'Google', 'Tensor', 'Turbo', 'Domestic',
+                              'domestic', 'MT6762', 'Snapdragon@', '2.0', 'Mediateck', 'MSM8228', '2nd-gen', 'Qualcomm®',
+                              'SC6531E', 'MT6260A', 'With', 'MTK6261D', 'Spreadtrum', 'N/A', 'MT6737M', 'Single', 'one',
+                              'UNISOC', 'HiSilicon', 'HUAWEI', 'Kirin', 'MT6589', 'Cortex-A7', 'MTK6737', 'MSM8952', '18',
+                              'MSM8909', 'MT6753', 'MTK8735', 'G37', 'Meditek', 'UniSoc']
 
-    processor_name = st.sidebar.selectbox("Processor Name", unique_processor_names, index=unique_processor_names.index(default_values['Processor_Name']))
+    with st.sidebar:
+        company_name = st.selectbox("Company Name", unique_company_names, index=unique_company_names.index(default_values['Company_Name']))
+        processor_name = st.selectbox("Processor Name", unique_processor_names, index=unique_processor_names.index(default_values['Processor_Name']))
+        battery_size = st.number_input("Battery Size (mAh)", value=default_values['Battery_Size'], step=100)
+        front_camera_number = st.number_input("Front Camera (MP)", value=default_values['Front_Camera_Number'], step=1)
+        rear_camera_sum = st.number_input("Rear Camera Sum (MP)", value=default_values['Back/Rare_Camera_Sum'], step=1)
+        ram_size = st.number_input("RAM Size (GB)", value=default_values['RAM_Size'], step=1)
+        storage_size = st.number_input("ROM/Storage Size (GB)", value=default_values['ROM/Storage_Size'], step=16)
+        ratings = st.number_input("Ratings", value=default_values['Ratings'], step=0.1, format="%.1f")
 
-    battery_size = st.sidebar.number_input("Battery Size", value=default_values['Battery_Size'])
-    front_camera_number = st.sidebar.number_input("Front Camera Number", value=default_values['Front_Camera_Number'])
-    rear_camera_sum = st.sidebar.number_input("Rear Camera Sum", value=default_values['Back/Rare_Camera_Sum'])
-    ram_size = st.sidebar.number_input("RAM Size", value=default_values['RAM_Size'])
-    storage_size = st.sidebar.number_input("ROM/Storage Size", value=default_values['ROM/Storage_Size'])
-    ratings = st.sidebar.number_input("Ratings", value=default_values['Ratings'])
-
-    # Collect user inputs
     features = {
         'Company_Name': company_name,
         'Processor_Name': processor_name,
@@ -106,10 +136,15 @@ def main():
         'Ratings': ratings
     }
 
-    # Predict price when user clicks the button
     if st.sidebar.button("Predict Price"):
         predicted_price = predict_price(features)
         st.success(f"Predicted Price: ₹{predicted_price:.2f}")
+
+    st.markdown("""
+        <div style="text-align: center; margin-top: 50px;">
+            <p>Note: This price prediction is based on the model trained with available data and may not reflect the actual market price.</p>
+        </div>
+    """, unsafe_allow_html=True)
 
 if __name__ == '__main__':
     main()
