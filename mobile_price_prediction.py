@@ -46,7 +46,6 @@ def predict_price(features):
     predicted_price = model.predict(dtest)[0]
     return predicted_price
 
-
 # Streamlit app
 def main():
     st.set_page_config(
@@ -74,6 +73,15 @@ def main():
             }
             .css-1aumxhk {
                 text-align: center;
+            }
+            .reportview-container {
+                background: url("https://example.com/your-background-image.jpg");
+                background-size: cover;
+            }
+            .css-1d391kg {
+                background: rgba(255, 255, 255, 0.8);
+                padding: 20px;
+                border-radius: 10px;
             }
         </style>
     """, unsafe_allow_html=True)
@@ -141,8 +149,8 @@ def main():
         st.success(f"Predicted Price: ₹{predicted_price:.2f}")
 
     st.markdown("""
-        <div style="text-align: center; margin-top: 50px;">
-            <p>Note: This price prediction is based on the model trained with available data and may not reflect the actual market price.</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <p style="font-size: 0.9em; color: gray;">Note: The predicted price is based on the model trained with available data and may not reflect the actual market price.</p>
         </div>
     """, unsafe_allow_html=True)
 
